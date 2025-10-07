@@ -57,14 +57,14 @@ public class DepartmentService {
             throw new IllegalArgumentException("Katedra sa ID " + id + " nije pronađena");
         }
 
-        boolean hasSubjects = subjectRepo.existsByKatedraId(id);
-        if (hasSubjects) {
-            throw new IllegalStateException("Katedra ne može biti obrisana jer postoje predmeti koji su povezani sa njom.");
-        }
-
         boolean hasEmployees = employeeRepo.existsByKatedraId(id);
         if (hasEmployees) {
             throw new IllegalStateException("Katedra ne može biti obrisana jer postoje zaposleni koji su povezani sa njom.");
+        }
+
+        boolean hasSubjects = subjectRepo.existsByKatedraId(id);
+        if (hasSubjects) {
+            throw new IllegalStateException("Katedra ne može biti obrisana jer postoje predmeti koji su povezani sa njom.");
         }
 
         katedraRepo.deleteById(id);

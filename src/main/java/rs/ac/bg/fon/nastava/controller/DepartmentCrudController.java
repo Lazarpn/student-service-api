@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.*;
 import rs.ac.bg.fon.nastava.model.dto.DepartmentDto;
 import rs.ac.bg.fon.nastava.model.entity.Department;
 import rs.ac.bg.fon.nastava.service.DepartmentService;
+import rs.ac.bg.fon.nastava.service.MapperComponent;
 
 import java.util.List;
 import java.util.Optional;
@@ -20,6 +21,7 @@ import java.util.UUID;
 class DepartmentCrudController {
 
     private final DepartmentService katedraService;
+    private final MapperComponent mapperComponent;
 
     @GetMapping
     @PreAuthorize("hasAnyRole('ADMIN', 'PROFESSOR')")
@@ -35,8 +37,7 @@ class DepartmentCrudController {
     @PreAuthorize("hasAnyRole('ADMIN', 'PROFESSOR')")
     public ResponseEntity<DepartmentDto> getById(@PathVariable UUID id) {
         Optional<Department> optionalKatedra = katedraService.findById(id);
-        return optionalKatedra.map(k -> ResponseEntity.ok(DepartmentDto.from(k)))
-                .orElseThrow(() -> new EntityNotFoundException("Katedra sa datim identifikatorom '%s' nije pronađena.".formatted(id)));
+        return mapperComponent.mapDepartment(optionalKatedra);
     }
 
     @PostMapping
